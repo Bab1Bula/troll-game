@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>抓不到我吧！</title>
+    <style>
+        body {
+            margin: 0; height: 100vh;
+            background: #0f172a;
+            display: flex; justify-content: center; align-items: center;
+            overflow: hidden; font-family: sans-serif;
+        }
+        #troll-btn {
+            position: absolute;
+            padding: 20px 40px;
+            font-size: 24px; font-weight: bold;
+            color: #38bdf8; background: transparent;
+            border: 3px solid #38bdf8; border-radius: 50px;
+            cursor: pointer; transition: all 0.1s ease;
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            white-space: nowrap;
+        }
+        #message {
+            color: #94a3b8; font-size: 18px; position: fixed; top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="message">挑战：点中这个蓝色按钮</div>
+    <button id="troll-btn">点我呀！</button>
+
+    <script>
+        const btn = document.getElementById('troll-btn');
+        
+        // 核心逻辑：躲避函数
+        function escape(e) {
+            // 获取随机位置，但保留一些边距防止跑出屏幕
+            const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+            
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            
+            // 每次逃跑都换一个嘲讽词
+            const taunts = ["太慢了！", "在这儿呢！", "抓不到吧？", "加油哦！", "手速不行啊"];
+            btn.innerText = taunts[Math.floor(Math.random() * taunts.length)];
+        }
+
+        // 鼠标靠近时触发 (PC端)
+        btn.addEventListener('mouseover', escape);
+        
+        // 触摸开始时触发 (手机端)
+        btn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // 防止手机端长按弹出菜单
+            escape();
+        });
+
+        // 如果真的被点到了（极难）
+        btn.addEventListener('click', () => {
+            alert("居然被你抓到了！你一定是开了挂吧？🤖");
+            resetPosition();
+        });
+
+        function resetPosition() {
+            btn.style.left = '50%';
+            btn.style.top = '50%';
+            btn.style.transform = 'translate(-50%, -50%)';
+        }
+    </script>
+</body>
+</html>
